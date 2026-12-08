@@ -1,0 +1,148 @@
+{
+  "global": {
+    "targetWordFamilies": 20000,
+    "targetTotalSentences": 10200,
+    "batchSize": 50,
+    "note": "词族目标 20,000+（≈42,000 词形，受教育母语水平）。2026-11-23 两轮扩容共 +14 领域（travel/health/nature/sports/art/education + finance/law/science/myth/history/relationship/home/military），新领域词汇池与既有词库天然错开，是 20k 后半程主力；总量按冗余配置，词族先到 20k 即可收。"
+  },
+  "categories": [
+    { "id": "tech", "zh": "科技", "domains": ["ai", "games", "dev", "space", "robotics", "auto"] },
+    { "id": "life", "zh": "生活", "domains": ["food", "brands", "daily", "travel", "health", "relationship", "home"] },
+    { "id": "work", "zh": "职场", "domains": ["business", "finance", "law"] },
+    { "id": "media", "zh": "媒体", "domains": ["media"] },
+    { "id": "world", "zh": "知识世界", "domains": ["nature", "sports", "art", "education", "science", "myth", "history", "military"] },
+    { "id": "core", "zh": "通用核心", "domains": ["core"] }
+  ],
+  "domains": {
+    "ai": {
+      "zh": "人工智能", "category": "tech", "targetSentences": 400,
+      "tags": ["llm", "training", "agent", "vision", "compute", "safety", "product", "research"],
+      "scenarios": ["模型与训练（过拟合/微调/蒸馏）", "推理与部署（延迟/量化）", "prompt 工程与上下文", "agent 与工具调用", "多模态与视觉", "算力与 GPU 市场", "数据集与标注", "评测与 benchmark", "开源与闭源生态", "AI 安全与对齐", "幻觉与缺陷排查", "行业动态与融资", "AI 产品体验", "论文解读与讨论", "AI 日常对话与玩笑"]
+    },
+    "games": {
+      "zh": "游戏", "category": "tech", "targetSentences": 400,
+      "tags": ["gamedev", "engine", "design", "monetization", "publishing", "community", "esports", "review"],
+      "scenarios": ["开发流程与里程碑", "引擎与渲染", "玩法与数值设计", "关卡与叙事设计", "美术与动画管线", "音效与音乐", "移动/小游戏开发", "发行与买量", "变现（IAA/IAP/订阅）", "留存与数据分析", "玩家社区与运营", "电竞与比赛", "游戏评测与安利", "玩家梗文化", "游戏行业动态"]
+    },
+    "dev": {
+      "zh": "软件开发", "category": "tech", "targetSentences": 400,
+      "tags": ["docs", "bug", "review", "git", "api", "db", "perf", "deploy", "test", "security", "arch", "oss"],
+      "scenarios": ["读官方文档", "提问与报 bug", "code review", "Git 协作与分支", "API 设计与联调", "数据库与迁移", "性能优化", "部署与运维", "测试与 CI", "安全与漏洞", "架构讨论", "技术面试", "开源协作（issue/PR）", "技术分享与博客", "与 AI 结对编程"]
+    },
+    "space": {
+      "zh": "航天", "category": "tech", "targetSentences": 350,
+      "tags": ["launch", "rocket", "orbit", "mars", "telescope", "commercial", "station"],
+      "scenarios": ["发射直播解说", "火箭回收与复用", "载人航天与宇航员", "卫星与轨道", "探月与深空探测", "望远镜与天文观测", "商业航天与星座", "空间站生活", "航天产业动态", "天文现象与太空知识"]
+    },
+    "robotics": {
+      "zh": "机器人", "category": "tech", "targetSentences": 350,
+      "tags": ["humanoid", "arm", "sensor", "control", "embodied", "drone", "industry"],
+      "scenarios": ["人形机器人", "工业机械臂与产线", "传感器与感知", "运动控制与步态", "具身智能与 VLA", "无人机", "末端执行器与操作", "实验室研发", "家用与服务机器人", "机器人产业动态"]
+    },
+    "auto": {
+      "zh": "汽车", "category": "tech", "targetSentences": 350,
+      "tags": ["ev", "adas", "charging", "review", "repair", "motorsport"],
+      "scenarios": ["电动车与三电系统", "自动驾驶分级与技术", "智驾体验评测", "充电与续航", "购车砍价与配置", "试驾感受", "保养与维修", "事故与保险", "汽车产业动态", "赛车与性能文化"]
+    },
+    "food": {
+      "zh": "餐饮美食", "category": "life", "targetSentences": 350,
+      "tags": ["order", "taste", "cooking", "ingredient", "complaint", "bill", "health", "review"],
+      "scenarios": ["堂食点餐", "外卖与配送", "熟度与口感", "风味描述", "烹饪方法与菜谱", "食材与采购", "烘焙咖啡与茶饮", "餐厅投诉退换", "结账小费与买单", "饮食健康与忌口", "美食评测与安利", "街头小吃与地方菜"]
+    },
+    "brands": {
+      "zh": "品牌商品", "category": "life", "targetSentences": 350,
+      "tags": ["shopping", "deal", "material", "return", "review", "counterfeit", "service"],
+      "scenarios": ["比价与促销（大促/黑五）", "材质与工艺", "尺码试穿与退换货", "评价与差评处理", "种草与安利", "品牌故事与定位", "限量与联名", "假货鉴别", "客服沟通", "二手交易", "会员积分与售后"]
+    },
+    "daily": {
+      "zh": "生活社交", "category": "life", "targetSentences": 300,
+      "tags": ["smalltalk", "emotion", "schedule", "help", "phone", "health", "home", "slang"],
+      "scenarios": ["寒暄与 small talk", "情绪表达与安慰", "约时间与改期", "求助与提供帮助", "打电话与留言", "天气与交通", "就医与药房", "银行与邮政", "房屋租赁与家务", "社交媒体互动", "俚语与流行梗"]
+    },
+    "business": {
+      "zh": "商务职场", "category": "work", "targetSentences": 350,
+      "tags": ["email", "meeting", "report", "negotiation", "contract", "hr", "crossculture"],
+      "scenarios": ["邮件往来", "会议主持与发言", "汇报数据与图表", "谈判与报价", "合同条款", "面试与招聘", "绩效与晋升沟通", "跨文化沟通", "出差与差旅", "客户关系与售后", "创业与融资"]
+    },
+    "media": {
+      "zh": "新闻媒体", "category": "media", "targetSentences": 250,
+      "tags": ["news", "podcast", "techpress", "meme", "opinion", "sports"],
+      "scenarios": ["新闻标题导语", "科技资讯", "播客与访谈", "纪录片解说", "社交媒体热帖", "梗与流行语", "观点评论与社论", "天灾人祸报道", "体育新闻", "经济与市场新闻"]
+    },
+    "core": {
+      "zh": "通用核心", "category": "core", "targetSentences": 2150,
+      "tags": ["abstract", "argument", "emotion", "character", "change", "quantity", "logic", "metaphor"],
+      "scenarios": ["抽象思维（因果/对比/假设）", "观点论证与反驳", "情感与心理描写", "人物性格与关系", "时间与变化", "数量与程度", "逻辑连接与衔接", "高频隐喻与习语", "学术表达迁移", "通用动词短语", "决策与权衡", "社会话题讨论", "故事叙述", "说明与指令", "礼貌与模糊表达"]
+    },
+    "travel": {
+      "zh": "旅行出行", "category": "life", "targetSentences": 300,
+      "tags": ["airport", "hotel", "transit", "outdoor", "visa"],
+      "scenarios": ["机场值机与海关", "航班延误与改签", "酒店预订与入住", "交通工具（租车/火车/地铁/打车）", "问路与导航", "景点观光与门票", "旅行规划与攻略", "户外与露营徒步", "旅途意外与求助", "购物退税与货币"]
+    },
+    "health": {
+      "zh": "医疗健康", "category": "life", "targetSentences": 300,
+      "tags": ["symptom", "clinic", "medicine", "fitness", "mental"],
+      "scenarios": ["身体与症状描述", "就诊与问诊", "药品与用药", "检查治疗与住院", "牙科与眼科", "心理健康", "健身与运动损伤", "营养与饮食健康", "睡眠与恢复", "保险与医疗账单"]
+    },
+    "nature": {
+      "zh": "自然环境", "category": "world", "targetSentences": 300,
+      "tags": ["wildlife", "plant", "weather", "geo", "eco"],
+      "scenarios": ["野生动物", "家养宠物", "植物与园艺", "天气与气候", "地理与地貌", "海洋与河流", "季节与自然现象", "生态与环保", "灾害与求生", "宇宙与地球"]
+    },
+    "sports": {
+      "zh": "体育运动", "category": "world", "targetSentences": 300,
+      "tags": ["football", "basketball", "tennis", "track", "fan"],
+      "scenarios": ["足球", "篮球", "网球与小球类", "田径与体操", "游泳与水上运动", "冬季运动", "搏击与武术", "自行车与户外运动", "观赛与球迷文化", "青训与校园体育"]
+    },
+    "art": {
+      "zh": "艺术人文", "category": "world", "targetSentences": 300,
+      "tags": ["music", "painting", "film", "literature", "museum"],
+      "scenarios": ["音乐与乐器", "绘画与雕塑", "电影与导演", "文学与诗歌", "戏剧与舞蹈", "摄影与设计", "博物馆与展览", "流行文化与偶像", "创作过程与灵感", "艺术评论"]
+    },
+    "education": {
+      "zh": "学校教育", "category": "world", "targetSentences": 300,
+      "tags": ["class", "exam", "campus", "apply", "study"],
+      "scenarios": ["课堂与师生", "作业与考试", "校园生活", "大学申请与录取", "留学与语言考试", "图书馆与研究", "线上学习", "家长与家校", "毕业与就业", "终身学习"]
+    },
+    "finance": {
+      "zh": "金融理财", "category": "work", "targetSentences": 300,
+      "tags": ["market", "bank", "inflation", "tax", "crypto"],
+      "scenarios": ["股票与市场行情", "银行与账户", "通胀与利率", "房贷与置业", "税务与报税", "个人预算与储蓄", "基金与退休金", "加密货币", "风险与危机（衰退/泡沫）", "财经媒体与分析师"]
+    },
+    "law": {
+      "zh": "法律司法", "category": "work", "targetSentences": 300,
+      "tags": ["crime", "court", "contract", "rights", "ip"],
+      "scenarios": ["犯罪与报警", "逮捕与指控", "庭审与判决", "民事诉讼与纠纷", "合同与违约", "知识产权", "租房与劳动法权益", "移民与签证法律", "律师与法律咨询", "宪法权利与公民自由"]
+    },
+    "science": {
+      "zh": "基础科学", "category": "world", "targetSentences": 300,
+      "tags": ["physics", "chemistry", "biology", "lab", "method"],
+      "scenarios": ["物理与力", "化学与元素", "生物与进化", "天文与地球基础", "实验与实验室", "科学方法与假说", "医学基础研究", "能量与环境科学", "材料与发明", "科学史与科学家"]
+    },
+    "myth": {
+      "zh": "宗教神话", "category": "world", "targetSentences": 300,
+      "tags": ["greek", "norse", "bible", "folklore", "idiom"],
+      "scenarios": ["希腊神话", "罗马神话", "北欧神话", "圣经故事", "佛教与印度教", "伊斯兰与犹太教", "民间传说与童话", "神兽与怪物", "节日与仪式的宗教根源", "神话对现代英语的影响"]
+    },
+    "history": {
+      "zh": "历史", "category": "world", "targetSentences": 300,
+      "tags": ["ancient", "medieval", "war", "archaeology", "figures"],
+      "scenarios": ["古代文明", "中世纪", "大航海与殖民", "两次世界大战", "冷战", "中国史的英文表述", "考古与文物", "历史人物与传记", "历史转折点", "日常生活的历史"]
+    },
+    "relationship": {
+      "zh": "情感家庭", "category": "life", "targetSentences": 300,
+      "tags": ["dating", "marriage", "parenting", "friendship", "conflict"],
+      "scenarios": ["约会与恋爱", "求婚与婚礼", "婚姻生活", "育儿与亲子", "青春期与代际", "友谊", "分手与离婚", "家庭聚会与亲戚", "冲突与和解", "情感表达与边界"]
+    },
+    "home": {
+      "zh": "家居装修", "category": "life", "targetSentences": 300,
+      "tags": ["renovation", "furniture", "repair", "garden", "diy"],
+      "scenarios": ["租房买房与搬家", "装修与翻新", "家具与家电", "水电与维修", "园艺与阳台", "清洁与收纳", "邻里与社区", "宠物与家", "安全与防盗", "工具与 DIY"]
+    },
+    "military": {
+      "zh": "军事", "category": "world", "targetSentences": 300,
+      "tags": ["army", "weapons", "tactics", "intel", "veteran"],
+      "scenarios": ["军种与编制", "武器与装备", "战术与作战", "军训与军旅生活", "海战与空战", "间谍与情报", "维和与联盟", "军事历史名役", "退伍与安置", "军事科技与无人机"]
+    }
+  }
+}

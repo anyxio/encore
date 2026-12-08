@@ -1,0 +1,144 @@
+/* Practice modes (listen, dictation, cloze, collocation). Same chrome as the
+   review mode: ink numbers on tiles, blue meter on the lighter step of the ramp.
+   Status colors are computed for >= 4.5:1 on both surfaces and always appear
+   next to a text label — never as the only carrier of meaning. */
+.practice-root { position: relative; min-height: calc(100vh - 96px); }
+.practice-ui { position: relative; z-index: 1; }
+
+.practice-banner {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; font-size: 13px;
+  color: var(--st-warn); border: 1px solid var(--st-warn); background: var(--surface);
+}
+.practice-banner .chip { margin-left: 10px; }
+
+/* ---- landing + summary tiles ---- */
+.practice-tiles {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+.practice-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.practice-tile .label { font-size: 13px; color: var(--ink-2); }
+.practice-tile .value { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.practice-tile .note { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+.practice-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.btn.big { padding: 12px 28px; font-size: 16px; border-radius: 12px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.key-help { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 12px; color: var(--ink-3); }
+
+.practice-settings { margin-top: 16px; }
+.practice-settings summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
+.setting-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 12px; font-size: 14px; }
+
+.practice-summary { margin-top: 4px; }
+.grade-breakdown { display: flex; flex-wrap: wrap; gap: 8px; }
+.practice-marks-title { margin-top: 16px; }
+.practice-marks { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.practice-mark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+
+/* ---- session ---- */
+.practice-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.practice-progress { font-size: 13px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.practice-meter {
+  flex: 1; height: 8px; min-width: 80px; border-radius: 4px; overflow: hidden;
+  background: var(--seq-track); box-shadow: inset 0 0 0 1px var(--border);
+}
+.practice-meter > i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); transition: width 0.25s ease; }
+.practice-card { animation: cardIn 0.35s ease; }
+.practice-en { font-size: 24px; line-height: 1.6; margin: 14px 0 10px; }
+.practice-zh { font-size: 16px; min-height: 1.6em; }
+
+.grade-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.grade-btn { flex: 1 1 150px; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 14px; }
+.grade-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.grade-btn .rate-name { display: inline-flex; align-items: center; gap: 8px; }
+.kbd {
+  font-size: 12px; line-height: 1; padding: 3px 7px; border-radius: 6px;
+  border: 1px solid var(--border); color: var(--ink-2); background: var(--page);
+  font-variant-numeric: tabular-nums;
+}
+.kbd-inverse { border-color: rgba(255, 255, 255, 0.45); color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+.word-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.word-chip {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--page); font-size: 13px;
+}
+.word-chip b { font-weight: 600; }
+.word-pos { font-size: 12px; color: var(--ink-3); }
+.word-zh { color: var(--ink-2); }
+
+/* ---- listening stage (listen + dictation) ---- */
+.listen-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 8px 18px; }
+.play-big {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 132px; height: 132px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 15px;
+}
+.play-big > span { font-size: 30px; line-height: 1; color: var(--series-1); }
+.play-big:hover { border-color: var(--series-1); box-shadow: 0 0 0 6px var(--seq-track); }
+.play-big.on { border-color: var(--series-1); background: var(--seq-track); }
+.play-big:focus-visible { outline: 2px solid var(--series-1); outline-offset: 4px; }
+.stage-prompt { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); text-align: center; }
+.recall-zh { margin: 4px 0 0; font-size: 20px; line-height: 1.7; text-align: center; }
+
+/* ---- typed answer ---- */
+.answer-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.answer-input {
+  flex: 1 1 320px; padding: 10px 14px; border-radius: 10px; font-size: 17px; line-height: 1.5;
+  border: 1px solid var(--border); background: var(--page); color: var(--ink);
+}
+.answer-input:focus { outline: 2px solid var(--series-1); outline-offset: 1px; border-color: var(--series-1); }
+
+/* ---- feedback shared by the checked modes ---- */
+.verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 14px 0 6px; font-size: 15px; font-weight: 600; }
+.verdict.st-crit { color: var(--st-crit); }
+.verdict.st-warn { color: var(--st-warn); }
+.verdict.st-good { color: var(--st-good); }
+.verdict .dot { background: currentColor; }
+.verdict-grade { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.dict-stats { font-size: 13px; font-weight: 400; color: var(--ink-2); }
+
+/* ---- dictation diff: struck = what you wrote, underlined = what was expected ---- */
+.diff-line { line-height: 2; }
+.tok-sub { color: var(--st-crit); font-weight: 600; text-decoration: underline; text-decoration-color: var(--st-crit); text-underline-offset: 4px; }
+.tok-sub del, .tok-extra del { color: var(--ink-3); font-weight: 400; text-decoration-thickness: 1px; margin-right: 2px; }
+.tok-miss { color: var(--st-warn); font-weight: 600; text-decoration: underline dashed; text-underline-offset: 4px; }
+.tok-extra { color: var(--ink-3); }
+
+/* ---- cloze + collocation sentence line ---- */
+.cloze-line { font-size: 22px; line-height: 2; margin: 14px 0 10px; }
+.blank, .hit { border-radius: 6px; padding: 0 8px; background: var(--seq-track); }
+.blank { color: transparent; user-select: none; letter-spacing: 2px; } /* underscores: only the length shows */
+.hit { font-weight: 600; }
+.cloze-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+.opt-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 16px; }
+.opt-btn {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+  padding: 10px 14px; border-radius: 10px; font-size: 16px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--series-1); }
+.opt-btn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.opt-btn:disabled { cursor: default; }
+.opt-btn.miss { opacity: 0.55; text-decoration: line-through; }
+.cloze-word { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+
+/* ---- collocation ---- */
+.colloc-tok {
+  display: inline-block; border-radius: 6px; padding: 0 4px; margin: 0 -4px;
+  border: 1px solid transparent; background: none; color: inherit; font: inherit;
+}
+button.colloc-tok { cursor: pointer; }
+button.colloc-tok:hover { border-color: var(--series-1); color: var(--series-1); }
+button.colloc-tok:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.colloc-tok.cur { box-shadow: inset 0 -2px 0 var(--series-1); }
+.colloc-tok.hit { background: var(--seq-track); font-weight: 600; box-shadow: inset 0 -2px 0 var(--st-crit); }
+.colloc-tok.miss { color: var(--ink-3); text-decoration: line-through; }
+.fix-line { margin: 10px 0 0; font-size: 16px; }
+.fix-line .st-crit { color: var(--st-crit); }
+.fix-line .st-good { color: var(--st-good); }
+.colloc-list { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+.colloc-row { font-size: 14px; line-height: 1.7; margin-top: 4px; padding-left: 8px; border-left: 2px solid transparent; }
+.colloc-row.on { border-left-color: var(--series-1); background: var(--page); border-radius: 0 6px 6px 0; }
+.colloc-note { display: block; color: var(--ink-3); font-size: 13px; }

@@ -1,0 +1,66 @@
+/* Shared study-mode chrome (route group "(study)"): top filter bar plus flow
+   additions (audio buttons, self-rating, next-review marker).
+   Status colors are computed for >= 4.5:1 on both surfaces and always appear
+   next to a text label — never as the only carrier of meaning. */
+:root {
+  --st-crit: #b42318;
+  --st-warn: #8a5a00;
+  --st-good: #0f7a0f;
+  --st-info: #1c5cab;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --st-crit: #ff8a80;
+    --st-warn: #f5c042;
+    --st-good: #58c25c;
+    --st-info: #6da7ec;
+  }
+}
+
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.st-crit .dot, .due-due .dot { background: var(--st-crit); }
+.st-warn .dot { background: var(--st-warn); }
+.st-good .dot { background: var(--st-good); }
+.st-info .dot, .due-ok .dot { background: var(--st-info); }
+
+/* ---- top filter bar ---- */
+/* Positioned so it paints above the PixiFX layer, like the rest of the study UI. */
+.filter-bar {
+  position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+}
+.filter-bar.page-wrap { padding: 18px 24px 0; }
+.filter-field { display: inline-flex; align-items: center; gap: 6px; }
+.filter-field > span { font-size: 12px; color: var(--ink-3); }
+.filter-field select.chip { cursor: pointer; }
+
+/* ---- sentence card head + audio ---- */
+.sc-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.audio-btns { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.audio-btn {
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  padding: 3px 10px; font-size: 12px;
+}
+.audio-btn:hover { border-color: var(--series-1); color: var(--series-1); }
+.audio-btn.on { background: var(--series-1); border-color: var(--series-1); color: #fff; font-weight: 600; }
+.audio-icon { font-size: 9px; line-height: 1; }
+.audio-fail { font-size: 12px; color: var(--st-crit); }
+
+/* ---- next-review marker ---- */
+.due-badge { gap: 5px; }
+.due-due { color: var(--st-crit); border-color: var(--st-crit); }
+
+/* ---- self-rating (flow) ---- */
+.rate-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.rate-caption { font-size: 12px; color: var(--ink-3); margin-right: 2px; }
+.rate-btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 7px 14px; border-radius: 9px; font-size: 14px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+}
+.rate-btn:hover:not(:disabled) { border-color: var(--ink-3); }
+.rate-btn:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.rate-btn:disabled { opacity: 0.45; cursor: default; }
+.rate-name { font-weight: 600; }
+.rate-ivl { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rate-locked { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }

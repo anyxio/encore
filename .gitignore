@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# 依赖与构建产物
+ui/node_modules/
+ui/.next/
+ui/out/
+
+# 音频（不入库）
+audio/
+
+# 由 scripts/build.mjs 与 scripts/audit.mjs 生成（改数据后重新生成）
+index/
+STATUS.md
+AUDIT.md
+
+# 审计清单；order.json 是冻结的回放顺序，必须保留
+audit/ghost-*.json
+audit/lowdensity-*.json
+
+# 维护者本地使用、不随仓库发布
+docs/
+tools/

@@ -1,0 +1,21 @@
+{
+  "note": "16 时态体系（4 体 × 4 时）。primary/secondary 字段引用下列 id。",
+  "tenses": [
+    { "id": "present-simple", "en": "Present Simple", "zh": "一般现在时", "form": "do / does", "use": "习惯、事实、状态、普遍真理", "example": { "en": "The model runs on a single GPU.", "zh": "这个模型在单张 GPU 上运行。" } },
+    { "id": "present-continuous", "en": "Present Continuous", "zh": "现在进行时", "form": "am/is/are doing", "use": "正在发生、阶段性动作、趋势", "example": { "en": "Sales are climbing steadily.", "zh": "销量正在稳步攀升。" } },
+    { "id": "present-perfect", "en": "Present Perfect", "zh": "现在完成时", "form": "have/has done", "use": "过去动作影响现在、已完成、经历", "example": { "en": "We have shipped the update.", "zh": "我们已经发布了更新。" } },
+    { "id": "present-perfect-continuous", "en": "Present Perfect Continuous", "zh": "现在完成进行时", "form": "have/has been doing", "use": "持续到现在的动作（强调持续）", "example": { "en": "I've been tweaking the prompt all morning.", "zh": "我一上午都在调 prompt。" } },
+    { "id": "past-simple", "en": "Past Simple", "zh": "一般过去时", "form": "did", "use": "过去确定发生的动作/状态", "example": { "en": "The launch went flawlessly.", "zh": "发射进行得毫无瑕疵。" } },
+    { "id": "past-continuous", "en": "Past Continuous", "zh": "过去进行时", "form": "was/were doing", "use": "过去某时正在进行的动作、背景", "example": { "en": "We were testing the build when the server crashed.", "zh": "服务器崩溃时我们正在测试构建。" } },
+    { "id": "past-perfect", "en": "Past Perfect", "zh": "过去完成时", "form": "had done", "use": "过去某时之前已完成的动作（过去的过去）", "example": { "en": "By the time we arrived, the demo had ended.", "zh": "我们到的时候演示已经结束了。" } },
+    { "id": "past-perfect-continuous", "en": "Past Perfect Continuous", "zh": "过去完成进行时", "form": "had been doing", "use": "过去某时之前持续进行的动作", "example": { "en": "She had been waiting for hours before the store opened.", "zh": "开店前她已经等了几个小时。" } },
+    { "id": "future-simple", "en": "Future Simple", "zh": "一般将来时", "form": "will do / be going to do", "use": "预测、意愿、即时决定", "example": { "en": "The patch will roll out next week.", "zh": "补丁下周推送。" } },
+    { "id": "future-continuous", "en": "Future Continuous", "zh": "将来进行时", "form": "will be doing", "use": "将来某时正在进行的动作", "example": { "en": "This time tomorrow we'll be boarding the flight.", "zh": "明天这个时候我们正在登机。" } },
+    { "id": "future-perfect", "en": "Future Perfect", "zh": "将来完成时", "form": "will have done", "use": "将来某时前将完成的动作", "example": { "en": "By Friday, the team will have finished the audit.", "zh": "到周五团队将完成审计。" } },
+    { "id": "future-perfect-continuous", "en": "Future Perfect Continuous", "zh": "将来完成进行时", "form": "will have been doing", "use": "到将来某时将持续多久的动作", "example": { "en": "By June, the rover will have been operating for two years.", "zh": "到六月，火星车将已运行两年。" } },
+    { "id": "past-future-simple", "en": "Past Future Simple", "zh": "一般过去将来时", "form": "would do", "use": "从过去看将要发生；委婉语气", "example": { "en": "The vendor promised the fix would land soon.", "zh": "厂商承诺修复很快会上线。" } },
+    { "id": "past-future-continuous", "en": "Past Future Continuous", "zh": "过去将来进行时", "form": "would be doing", "use": "从过去看将来某时正在进行", "example": { "en": "He said he would be presenting the results then.", "zh": "他说那时他会在展示结果。" } },
+    { "id": "past-future-perfect", "en": "Past Future Perfect", "zh": "过去将来完成时", "form": "would have done", "use": "从过去看将来某时前将完成；虚拟推测", "example": { "en": "They estimated the port would have been finished by then.", "zh": "他们估计到那时移植就已完成。" } },
+    { "id": "past-future-perfect-continuous", "en": "Past Future Perfect Continuous", "zh": "过去将来完成进行时", "form": "would have been doing", "use": "从过去看将持续到将来某时的动作（极罕用）", "example": { "en": "By then, he would have been driving for ten hours straight.", "zh": "到那时他将已连续开了十小时车。" } }
+  ]
+}

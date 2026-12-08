@@ -1,0 +1,89 @@
+{
+  "note": "规范句型清单。patterns[] 字段优先引用下列 id；清单外的句型允许简短自由文本。",
+  "groups": [
+    {
+      "id": "basic", "zh": "五大基本句型",
+      "patterns": [
+        { "id": "sv", "zh": "主谓", "en": "SV" },
+        { "id": "svp", "zh": "主系表", "en": "S + V(link) + P" },
+        { "id": "svo", "zh": "主谓宾", "en": "S + V + O" },
+        { "id": "svoo", "zh": "主谓双宾", "en": "S + V + O(i) + O(d)" },
+        { "id": "svoc", "zh": "主谓宾补", "en": "S + V + O + C" }
+      ]
+    },
+    {
+      "id": "clauses", "zh": "从句",
+      "patterns": [
+        { "id": "that-clause", "zh": "that 宾语从句", "en": "V + that..." },
+        { "id": "wh-clause", "zh": "wh- 从句", "en": "V + what/where/how..." },
+        { "id": "noun-clause-appositive", "zh": "同位语从句", "en": "N + that..." },
+        { "id": "relative-restrictive", "zh": "限制性定语从句", "en": "N + that/which/who..." },
+        { "id": "relative-nonrestrictive", "zh": "非限制性定语从句", "en": "N, which/who..." },
+        { "id": "if-conditional-0", "zh": "零条件（恒真）", "en": "If + 现在时, 现在时" },
+        { "id": "if-conditional-1", "zh": "第一条件（真实将来）", "en": "If + 现在时, will" },
+        { "id": "if-conditional-2", "zh": "第二条件（与现在相反虚拟）", "en": "If + 过去式, would do" },
+        { "id": "if-conditional-3", "zh": "第三条件（与过去相反虚拟）", "en": "If + had done, would have done" },
+        { "id": "adverbial-time", "zh": "时间状语从句", "en": "when/while/before/after/until..." },
+        { "id": "adverbial-cause", "zh": "原因状语从句", "en": "because/since/as..." },
+        { "id": "adverbial-purpose", "zh": "目的状语", "en": "to do / so that..." },
+        { "id": "adverbial-concession", "zh": "让步状语从句", "en": "although/even if/while..." },
+        { "id": "comparative", "zh": "比较结构", "en": "-er than / more...than" },
+        { "id": "comparative-correlative", "zh": "级比结构", "en": "the more..., the more..." },
+        { "id": "reported-speech", "zh": "间接引语", "en": "said (that)..." }
+      ]
+    },
+    {
+      "id": "special", "zh": "特殊构式",
+      "patterns": [
+        { "id": "there-be", "zh": "存在句", "en": "There is/are..." },
+        { "id": "it-extraposition", "zh": "形式主语", "en": "It is... to do/that..." },
+        { "id": "it-cleft", "zh": "强调句", "en": "It was... that..." },
+        { "id": "inversion-negative", "zh": "否定倒装", "en": "Never/Seldom/Not only + 助动词 + S" },
+        { "id": "inversion-so-neither", "zh": "so/neither 倒装", "en": "So do I. / Neither do I." },
+        { "id": "inversion-emphatic", "zh": "完全倒装（地点/方位）", "en": "Here comes... / On the hill stands..." },
+        { "id": "subjunctive-mandative", "zh": "建议类虚拟", "en": "suggest/demand that sb (should) do" },
+        { "id": "subjunctive-were", "zh": "与现在相反虚拟", "en": "If I were..., I would..." },
+        { "id": "wish-regret", "zh": "wish/if only 虚拟", "en": "I wish I had..." },
+        { "id": "passive-voice", "zh": "被动语态", "en": "be done" },
+        { "id": "passive-modal", "zh": "情态被动", "en": "must/can be done" },
+        { "id": "get-passive", "zh": "get 被动", "en": "get done" },
+        { "id": "do-emphasis", "zh": "do 强调", "en": "I do think..." },
+        { "id": "participle-clause", "zh": "分词状语", "en": "Doing/Done..., S + V" },
+        { "id": "absolute-construction", "zh": "独立主格", "en": "N + doing/done, S + V" },
+        { "id": "appositive", "zh": "同位语", "en": "N, a/an..., ..." },
+        { "id": "parenthetical", "zh": "插入语", "en": "..., as it were, ..." },
+        { "id": "tag-question", "zh": "反意疑问", "en": "..., isn't it?" },
+        { "id": "so-that-result", "zh": "so...that 结果", "en": "so adj that..." },
+        { "id": "such-that", "zh": "such...that 结果", "en": "such N that..." },
+        { "id": "too-to", "zh": "too...to", "en": "too adj to do" },
+        { "id": "enough-to", "zh": "enough...to", "en": "adj enough to do" },
+        { "id": "as-as", "zh": "as...as 同级比较", "en": "as adj as..." },
+        { "id": "not-only-but-also", "zh": "递进并列", "en": "not only... but also..." }
+      ]
+    },
+    {
+      "id": "verb", "zh": "动词句型",
+      "patterns": [
+        { "id": "verb-to-inf", "zh": "V + to do", "en": "want/decide/aim to do" },
+        { "id": "verb-gerund", "zh": "V + doing", "en": "enjoy/avoid/keep doing" },
+        { "id": "verb-inf-or-gerund", "zh": "V + to do / doing（义变）", "en": "stop to do vs stop doing" },
+        { "id": "verb-obj-to-inf", "zh": "V + sb + to do", "en": "ask/tell/persuade sb to do" },
+        { "id": "verb-obj-bare-inf", "zh": "V + sb + do（省 to）", "en": "make/let/help sb do" },
+        { "id": "verb-obj-ing", "zh": "V + sb + doing", "en": "keep/catch sb doing" },
+        { "id": "verb-that", "zh": "V + that 从句", "en": "argue/admit that..." },
+        { "id": "verb-obj-wh", "zh": "V + wh- 从句", "en": "show/tell sb wh..." },
+        { "id": "causative-have", "zh": "使役 have", "en": "have sth done / have sb do" },
+        { "id": "causative-get", "zh": "使役 get", "en": "get sth done / get sb to do" },
+        { "id": "causative-make", "zh": "使役 make", "en": "make sb do / make sth done" },
+        { "id": "dative-shift", "zh": "双宾语转换", "en": "give sb sth = give sth to sb" },
+        { "id": "adj-to-inf", "zh": "adj + to do", "en": "easy/eager to do" },
+        { "id": "adj-that", "zh": "adj + that 从句", "en": "afraid/glad that..." },
+        { "id": "would-rather", "zh": "would rather", "en": "would rather do than do" },
+        { "id": "spend-time-doing", "zh": "spend + 时间/钱 + doing", "en": "spend two hours doing" },
+        { "id": "it-takes-time", "zh": "it takes sb 时间 to do", "en": "It takes an hour to..." },
+        { "id": "keep-doing", "zh": "keep/keep on doing", "en": "持续做" },
+        { "id": "prefer-x-to-y", "zh": "prefer A to B", "en": "prefer doing to doing" }
+      ]
+    }
+  ]
+}

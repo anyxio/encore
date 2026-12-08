@@ -1,0 +1,62 @@
+/* Coverage charts — specs per dataviz method: thin marks, 4px rounded data
+   ends, 2px surface gaps, sequential single-hue ramps, recessive chrome. */
+
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.stat-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat-tile .label { font-size: 13px; color: var(--ink-2); }
+.stat-tile .value { font-size: 26px; font-weight: 650; margin-top: 2px; }
+.stat-tile .note { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+/* Meters: fill = blue, track = lighter step of the same ramp */
+.meter-row { display: grid; grid-template-columns: 110px 1fr 92px; gap: 10px; align-items: center; margin: 7px 0; }
+.meter-row .name { font-size: 13px; color: var(--ink-2); text-align: right; }
+.meter-row .nums { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.meter-track { height: 12px; background: var(--seq-track); border-radius: 4px; overflow: hidden; }
+.meter-fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 0; }
+.meter-fill.full { background: var(--seq-600); }
+
+/* Bars: ≤24px thick, 4px rounded data end, square baseline, value at tip in ink */
+.bar-row { display: grid; grid-template-columns: 130px 1fr 52px; gap: 10px; align-items: center; margin: 6px 0; }
+.bar-row .name { font-size: 13px; color: var(--ink-2); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .val { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.bar-track { position: relative; height: 16px; }
+.bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.bar-fill.o1 { background: var(--seq-250, #86b6ef); }
+.bar-fill.o2 { background: var(--seq-350, #5598e7); }
+.bar-fill.o3 { background: var(--series-1); }
+.bar-fill.o4 { background: var(--seq-550, #1c5cab); }
+.bar-fill.o5 { background: var(--seq-600); }
+
+/* Heatmap: sequential blue ramp, 2px surface gaps, title-tooltips per cell */
+:root {
+  --hm-0: #eef4fd; --hm-1: #cde2fb; --hm-2: #9ec5f4; --hm-3: #6da7ec;
+  --hm-4: #3987e5; --hm-5: #256abf; --hm-6: #184f95; --hm-7: #0d366b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hm-0: #1d2436; --hm-1: #0d366b; --hm-2: #184f95; --hm-3: #256abf;
+    --hm-4: #3987e5; --hm-5: #6da7ec; --hm-6: #9ec5f4; --hm-7: #cde2fb;
+  }
+}
+.hm-table { border-collapse: separate; border-spacing: 2px; font-size: 12.5px; }
+.hm-table th { font-weight: 500; color: var(--ink-2); padding: 3px 6px; text-align: right; }
+.hm-table th.rowh { text-align: right; max-width: 190px; }
+.hm-table td { padding: 0; }
+.hm-cell {
+  min-width: 46px; padding: 5px 6px; text-align: center; border-radius: 4px;
+  font-variant-numeric: tabular-nums; cursor: default;
+}
+.hm-cell.zero { background: transparent; color: var(--ink-3); }
+.hm-cell.c0 { background: var(--hm-0); color: var(--ink); }
+.hm-cell.c1 { background: var(--hm-1); color: var(--ink); }
+.hm-cell.c2 { background: var(--hm-2); color: var(--ink); }
+.hm-cell.c3 { background: var(--hm-3); color: #fff; }
+.hm-cell.c4 { background: var(--hm-4); color: #fff; }
+.hm-cell.c5 { background: var(--hm-5); color: #fff; }
+.hm-cell.c6 { background: var(--hm-6); color: #fff; }
+.hm-cell.c7 { background: var(--hm-7); color: #fff; }
+.hm-cell.total { background: var(--surface); color: var(--ink-2); font-weight: 600; }
+.hm-scroll { overflow-x: auto; }
+
+.cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .cover-grid { grid-template-columns: 1fr; } }
